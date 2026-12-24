@@ -3,7 +3,6 @@
 # Main Program
 # =========================================================================
 
-
 # Import required modules
 from datetime import date
 
@@ -12,9 +11,7 @@ from database import add_expense as save_expense
 from database import get_category_id, add_category, get_users, fetch_expenses, get_budget_summary, update_budget, delete_expense as remove_expense
 
 
-# =========================================================================
-# SELECT USER
-# =========================================================================
+# ============ SELECT USER ============
 
 def select_user():
 
@@ -51,7 +48,8 @@ def select_user():
             print("Please enter a valid number.")
 
 
-# Add a new expense
+# ============ ADD NEW EXPENSE ============
+
 def add_expense(user_id):
 
     print("\n-------- ADD NEW EXPENSE ---------")
@@ -152,7 +150,8 @@ def view_expenses(user_id):
         print("----------------------------------")
 
 
-# Delete an existing expense
+# ========= DELETE AN EXPENSE ==========
+
 def delete_user_expense(user_id):
 
     print("\n-------- DELETE EXPENSE --------")
@@ -204,7 +203,6 @@ def delete_user_expense(user_id):
         print("Invalid choice. Deletion cancelled.")
 
 
-
 # ========== VIEW MONTHLY BUDGET SUMMARY ============
 
 def view_budget_summary(user_id):
@@ -236,9 +234,7 @@ def view_budget_summary(user_id):
         print("\nYou are within your monthly budget.")
 
 
-# =========================================================================
-# UPDATE MONTHLY BUDGET
-# =========================================================================
+# ========= UPDATE MONTHLY BUDGET ==========
 
 def change_monthly_budget(user_id):
 
@@ -264,7 +260,8 @@ def change_monthly_budget(user_id):
     update_budget(user_id, new_budget)
 
 
-# Display the main menu to the user
+# =========== THE MAIN MENU ============
+
 def display_menu():
     print("------ SMART BUDGET TRACKER ------")
     print("1. Add New Expense")
@@ -283,12 +280,7 @@ def display_menu():
 # Select the active user before displaying the main menu
 current_user_id = select_user()
 
-# Stop the program if no user is selected
-if current_user_id is None:
-    print("Unable to start the program without a valid user.")
-    raise SystemExit
-
-# Main Program Loop
+# =========== MAIN PROGRAM LOOP ============
 while True:
 
     # Display menu options
