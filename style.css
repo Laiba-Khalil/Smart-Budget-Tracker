@@ -1,0 +1,181 @@
+html{
+    min-height: 100%;
+}
+body {
+    background-color: #090b19;
+    color: white;
+    background-image:
+        radial-gradient(circle at 85% 15%, #382078, transparent 45%),
+        radial-gradient(circle at 10% 85%, #075c57, transparent 40%);
+}
+/* HOME PAGE HERO */
+
+.hero {
+    padding: 65px 0;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 65px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: #72f2cf;
+}
+
+.hero p {
+    color: white;
+    font-size: 19px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.btn-start {
+    background-color: #72f2cf;
+    color: #090b19;
+    border-radius: 30px;
+    padding: 15px 30px;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-start:hover {
+    background-color: #8055f5;
+    color: white;
+}
+
+/* BALANCE CARD */
+
+.balance-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.balance-box p {
+    color: white;
+    margin: 0;
+}
+
+.balance-box h2 {
+    color: white;
+    font-size: 45px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* SPENDING CHART */
+
+.chart-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 25px;
+}
+
+.chart-box p {
+    color: white;
+    margin: 0;
+}
+
+.bars {
+    height: 230px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.bar {
+    width: 45px;
+    background: linear-gradient(#72f2cf, #8055f5);
+    border-radius: 12px;
+}
+
+/* MOBILE VIEW */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .balance-box {
+        margin-top: 40px;
+    }
+
+    .balance-box h2 {
+        font-size: 35px;
+    }
+
+    .bar {
+        width: 30px;
+    }
+}
+
+h1{
+    color:#234e70;
+}
+
+.form-container{
+     width:300px;
+    margin: 50px auto;
+    text-align: center;
+
+}
+form{
+    display: flex;
+    flex-direction: column;
+
+}
+h4{
+    text-align: center;
+}
+label{
+    text-align: left;
+    margin-top: 10px;
+    margin-bottom: 5px;
+
+}
+input{
+    padding:10px;
+    border: 2px solid black;
+    border-radius: 5px;
+
+
+}
+button{
+    margin-top: 20px;
+    padding:10px;
+    background-color: rgb(27, 186, 112);
+    border: 2px dotted rgb(27, 186, 112);
+    border-radius: 5px;
+    cursor: pointer;
+}
+input[type="radio"]{
+    margin-right: 8px;
+    padding: 0;
+
+}
+.radio-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap : 8px;
+    margin: 10px 0;
+   text-align: left;
+
+}
+.radio-group input[type="radio"]{
+    width: auto;
+    margin: 0;
+}
+.my-navbar {
+    background: transparent;
+    padding: 20px 0;
+}
