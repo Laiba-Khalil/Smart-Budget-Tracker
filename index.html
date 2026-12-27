@@ -1,126 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Budget Tracker</title>
-    <link   href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-     
-<nav class="navbar navbar-expand-lg navbar-dark my-navbar">
-
+  <!-- Navigation bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-4">
     <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="logo">B</span> BudgetTracker</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-4">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="Budgeting tips.html">Tips</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contacts.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-        <!-- Website Name -->
-        <a class="navbar-brand" href="index.html">
-            BudgetTracker
-        </a>
+  <!-- Hero: text on the left, picture on the right -->
+  <main class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <p class="tagline">PLAN &bull; TRACK &bull; SAVE</p>
+        <h1>Take Control<br>of Your <span>Money.</span></h1>
+        <p class="intro">A smarter way to manage your expenses and build better habits.</p>
+        <a href="Budgeting tips.html" class="btn-neon">Get Started &rarr;</a>
+      </div>
+      <div class="col-lg-6">
+        <img src="hero.svg" class="img-fluid hero-art" alt="Hand holding a glowing dollar sign">
+      </div>
+    </div>
 
-        <!-- Mobile Menu Button -->
-        <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav">
-
-            <span class="navbar-toggler-icon"></span>
-
-        </button>
-
-        <!-- Navigation Links -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-
-            <ul class="navbar-nav ms-auto">
-
-                <li class="nav-item">
-                    <a class="nav-link active" href="index.html">
-                        Home
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="Budgeting tips.html">
-                        Budgeting Tips
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="Contacts.html">
-                        Contacts
-                    </a>
-                </li>
-
-            </ul>
-
+    <!-- Three features under the hero -->
+    <div class="row g-3 py-4" id="features">
+        <div class="col-sm-4">
+          <div class="feature"><span class="icon">&#128274;</span><p><b>Simple</b><br>Easy to use</p></div>
+        </div>
+        <div class="col-sm-4">
+          <div class="feature"><span class="icon">&#128202;</span><p><b>Smart</b><br>Insights</p></div>
+        </div>
+        <div class="col-sm-4">
+          <div class="feature"><span class="icon">&#11088;</span><p><b>Better</b><br>Savings</p></div>
         </div>
     </div>
-</nav>
+  </main>
 
-<!--hero section-->
-      
-<!-- Hero Section -->
-<section class="hero">
-    <div class="container">
-        <div class="row align-items-center">
-
-            <!-- Left Side -->
-            <div class="col-md-6">
-
-                <h1>
-                    Own every<br>
-                    <span>rupee.</span>
-                </h1>
-
-                <p>
-                    A smarter way to see your spending
-                    before it gets out of hand.
-                </p>
-
-                <a href="Budgeting tips.html"
-                   class="btn btn-start">
-                    Get started →
-                </a>
-
-            </div>
-
-            <!-- Right Side -->
-            <div class="col-md-6">
-
-                <div class="balance-box">
-                    <p>Balance left</p>
-                    <h2>Rs 3,000</h2>
-                </div>
-
-                <div class="chart-box">
-
-                    <p>Spending this week</p>
-
-                    <div class="bars">
-
-                        <div class="bar" style="height: 80px;"></div>
-
-                        <div class="bar" style="height: 140px;"></div>
-
-                        <div class="bar" style="height: 100px;"></div>
-
-                        <div class="bar" style="height: 190px;"></div>
-
-                        <div class="bar" style="height: 120px;"></div>
-
-                        <div class="bar" style="height: 160px;"></div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-      
-
-    <script  rel="stylesheet" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
