@@ -16,8 +16,8 @@ def create_connection():
         return None
 
 
+# ============ TO ADD AN EXPENSE ==============
 
-# Function to add an expense
 def add_expense(user_id, category_id, amount, date, description):
 
     connection = create_connection()
@@ -52,7 +52,8 @@ def add_expense(user_id, category_id, amount, date, description):
         connection.close()
 
 
-# Get Category
+# ============ GET CATEGORY ==============
+
 def get_category_id(category_name):
 
     connection = create_connection()
@@ -91,7 +92,8 @@ def get_category_id(category_name):
         connection.close()
 
 
-# Get category
+# ============ GET NEW CATEGORY ==============
+
 def add_category(category_name):
 
     connection = create_connection()
@@ -125,9 +127,7 @@ def add_category(category_name):
     return get_category_id(category_name)
 
 
-# =========================================================================
-# FETCH ALL USERS
-# =========================================================================
+# ============ FETCH ALL USERS ==============
 
 def get_users():
 
@@ -161,9 +161,7 @@ def get_users():
         connection.close()
 
 
-# =========================================================================
-# FETCH ALL EXPENSES FOR A USER
-# =========================================================================
+# ============ FETCH ALL EXPENSES FOR A USER ==============
 
 def fetch_expenses(user_id):
 
@@ -209,9 +207,7 @@ def fetch_expenses(user_id):
         connection.close()
 
 
-# =========================================================================
-# FETCH MONTHLY BUDGET SUMMARY
-# =========================================================================
+# ============ FETCH MONTHLY BUDGET SUMMARY ==============
 
 def get_budget_summary(user_id):
 
@@ -265,9 +261,7 @@ def get_budget_summary(user_id):
         connection.close()
 
 
-# =========================================================================
-# UPDATE MONTHLY BUDGET
-# =========================================================================
+# ============ UPDATE MONTHLY BUDGET ==============
 
 def update_budget(user_id, new_budget):
 
@@ -312,7 +306,8 @@ def update_budget(user_id, new_budget):
         connection.close()
 
 
-# Delete an expense
+# ============ DELETE AN EXPENSE ==============
+
 def delete_expense(transaction_id, user_id):
 
     connection = create_connection()
@@ -336,3 +331,50 @@ def delete_expense(transaction_id, user_id):
     connection.close()
 
     return deleted
+
+
+# ============ FETCH EXPENSES CATEGORY-WISE FOR CHART ==============
+
+def get_category_expenses(user_id):
+
+    connection = create_connection()
+
+    if connection is None:
+        return []
+
+    cursor = None
+
+    try:
+        cursor = connection.cursor()
+
+        # Retrieve total expenses for each category of the selected user
+        query = """
+            SELECT
+                c.category_name,
+                SUM(t.amount)
+            FROM transactions t
+            JOIN categories c
+                ON t.category_id = c.category_id
+            WHERE t.user_id = %s
+            GROUP BY c.category_id, c.category_name
+        """
+
+        cursor.execute(query, (user_id,))
+
+        # Fetch all category-wise expense records
+        expenses = cursor.fetchall()
+
+        return expenses
+
+    except mysql.connector.Error as error:
+        print("Error fetching category expenses:", error)
+        return []
+
+    finally:
+        # Close cursor and database connection
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()
+
+

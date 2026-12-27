@@ -10,6 +10,9 @@ from datetime import date
 from database import add_expense as save_expense
 from database import get_category_id, add_category, get_users, fetch_expenses, get_budget_summary, update_budget, delete_expense as remove_expense
 
+# Import expense chart function
+from charts import show_expense_chart
+
 
 # ============ SELECT USER ============
 
@@ -269,7 +272,8 @@ def display_menu():
     print("3. View Budget Summary")
     print("4. Update Monthly Budget")
     print("5. Delete Expense")
-    print("6. Exit")
+    print("6. View Expense Chart")
+    print("7. Exit")
     print("----------------------------------")
 
 
@@ -306,11 +310,15 @@ while True:
         delete_user_expense(current_user_id)
 
     elif choice == "6":
+        # Display expense chart for the selected user
+        show_expense_chart(current_user_id)
+
+    elif choice == "7":
         print("Thank you for using Smart Budget Tracker!")
         break
     
     else:
-        print("\nInvalid choice. Please enter 1-4.")
+        print("\nInvalid choice. Please enter 1-7.")
 
     # Add spacing before displaying the menu again
     print()

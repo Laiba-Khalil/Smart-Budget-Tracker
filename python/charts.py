@@ -1,13 +1,14 @@
 import matplotlib.pyplot as plt
-from database import  get_budget_summary, get_users
+from database import get_category_expenses, get_users
 
 #function to display expenses of user acc to category
 
 def show_expense_chart(user_ID):
 
-    user_name = "User {user_id}"
+    # Set a default username in case the user's name is not found
+    user_name = f"User {user_ID}"
 
- #fetching the selected user's name from the database
+    #fetching the selected user's name from the database
     users = get_users()
 
     if users:
@@ -15,8 +16,9 @@ def show_expense_chart(user_ID):
             if records[0] == user_ID:
                 user_name = records[1]
                 break
-    #collect expense data for user
-    budget_summary = get_budget_summary(user_ID)
+    
+    # Fetch category-wise expense data for the selected user
+    budget_summary = get_category_expenses(user_ID)
 
     # exit if no expense data avalaible
     if not budget_summary:
@@ -37,8 +39,8 @@ def show_expense_chart(user_ID):
 
     #get all required data now plotting bar chart
     plt.bar(category, expenses, color="purple")
-    plt.title(f"Total Expense of{user_name}")
-    plt.xlabel("category")
-    plt.ylabel("expenses")
+    plt.title(f"Total Expense of {user_name}")
+    plt.xlabel("Expense Category")
+    plt.ylabel("Amount (Rs.)")
     plt.show()
     
