@@ -5,7 +5,7 @@ def create_connection():
         connection = mysql.connector.connect(
             host="localhost",
             user="root",
-            password="my_sql_password",
+            password="abiallk2630",
             database="smart_expense_tracker"
         )
         if connection.is_connected():
