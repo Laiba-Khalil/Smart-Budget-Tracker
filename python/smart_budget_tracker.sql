@@ -75,6 +75,12 @@ CREATE TABLE `transactions` (
 
 LOCK TABLES `transactions` WRITE;
 /*!40000 ALTER TABLE `transactions` DISABLE KEYS */;
+INSERT INTO `transactions` VALUES
+(1,1,1,500.00,'2026-12-20','Groceries'),
+(2,1,2,200.00,'2026-12-21','Travel expenses'),
+(3,2,3,800.00,'2026-12-22','Books purchase'),
+(4,3,4,1500.00,'2026-12-23','Electricity bill'),
+(5,4,5,350.00,'2026-12-24','Grocery shopping');
 /*!40000 ALTER TABLE `transactions` ENABLE KEYS */;
 UNLOCK TABLES;
 
